@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIND IT! - 학교 분실물 플랫폼</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #263247;
+}
+
+header {
+  background: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  color: #397be8;
+}
+
+nav a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #344054;
+  font-size: 14px;
+}
+
+.hero {
+  background: #eaf1ff;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.search {
+  max-width: 550px;
+  margin: 25px auto 0;
+  display: flex;
+  gap: 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  font-size: 14px;
+  background: white;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  background: #397be8;
+  color: white;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+.container h2 {
+  margin-bottom: 12px;
+}
+
+.subtext {
+  color: #8490a2;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.green {
+  background: #23966a;
+}
+
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filters button {
+  background: white;
+  color: #344054;
+  border: 1px solid #dce3ed;
+}
+
+.filters button.active {
+  background: #397be8;
+  color: white;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e7eaf0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: #edf1f7;
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.card h3 {
+  margin: 12px 0;
+}
+
+.card p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 7px 0;
+  line-height: 1.5;
+}
+
+.tag {
+  display: inline-block;
+  background: #eaf1ff;
+  color: #397be8;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.tag.found {
+  background: #e5f5ed;
+  color: #23966a;
+}
+
+.card button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.form-box {
+  display: none;
+  background: white;
+  border: 1px solid #e7eaf0;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.form-box h3 {
+  margin-bottom: 20px;
+}
+
+.form-box label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 12px 0 5px;
+}
+
+.form-box textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.cancel {
+  background: #718096;
+}
+
+.empty {
+  color: #8490a2;
+  text-align: center;
+  padding: 45px;
+}
+
+footer {
+  margin-top: 80px;
+  padding: 40px 20px;
+  text-align: center;
+  background: #202d42;
+  color: white;
+}
+
+footer p {
+  margin-top: 10px;
+  color: #bdc8d8;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 17px;
+  }
+
+  nav a {
+    margin-left: 7px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FIND IT!</div>
+
+  <nav>
+    <a href="#home">홈</a>
+    <a href="#items">게시판</a>
+    <a href="#register">물건 등록</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>잃어버린 물건, 여기서 찾아보세요.</h1>
+  <p>학교에서 잃어버린 물건과 발견한 물건을 연결합니다.</p>
+
+  <div class="search">
+    <input id="searchInput" placeholder="물건 이름 또는 장소 검색">
+    <button onclick="renderItems()">검색</button>
+  </div>
+</section>
+
+<main class="container" id="items">
+
+  <h2>분실물 & 습득물 게시판</h2>
+  <p class="subtext">학교의 분실물 정보를 확인해 보세요.</p>
+
+  <div class="actions">
+    <button onclick="openForm('분실물')">+ 분실물 등록</button>
+    <button class="green" onclick="openForm('습득물')">+ 습득물 등록</button>
+  </div>
+
+  <section class="form-box" id="register">
+    <h3>새 게시글 등록</h3>
+
+    <form id="itemForm">
+
+      <label>게시글 종류</label>
+      <select id="type">
+        <option value="분실물">분실물</option>
+        <option value="습득물">습득물</option>
+      </select>
+
+      <label>물건 이름</label>
+      <input id="name" required placeholder="예: 검은색 필통">
+
+      <label>장소</label>
+      <input id="place" required placeholder="예: 도서관">
+
+      <label>상세 설명</label>
+      <textarea id="description" required placeholder="물건의 특징을 적어주세요. 소유 확인용 특징은 공개하지 마세요."></textarea>
+
+      <label>사진 등록</label>
+      <input id="photo" type="file" accept="image/*">
+
+      <button type="submit">게시글 등록</button>
+      <button type="button" class="cancel" onclick="closeForm()">취소</button>
+
+    </form>
+  </section>
+
+  <div class="filters">
+    <button class="active" onclick="setFilter('전체',this)">전체</button>
+    <button onclick="setFilter('분실물',this)">분실물</button>
+    <button onclick="setFilter('습득물',this)">습득물</button>
+    <button onclick="setFilter('진행중',this)">반환 전</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+</main>
+
+<footer>
+  <h2>FIND IT!</h2>
+  <p>School Lost and Found Matching Platform</p>
+  <p>잃어버린 물건을 다시 찾는 가장 쉬운 방법</p>
+</footer>
+
+<script>
+
+let items = JSON.parse(
+  localStorage.getItem("findit_items") || "[]"
+);
+
+let currentFilter = "전체";
+
+function saveItems() {
+  localStorage.setItem(
+    "findit_items",
+    JSON.stringify(items)
+  );
+}
+
+function openForm(type) {
+  document.getElementById("type").value = type;
+
+  const form = document.getElementById("register");
+
+  form.style.display = "block";
+
+  form.scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function closeForm() {
+  document.getElementById("register").style.display = "none";
+}
+
+document.getElementById("itemForm").addEventListener(
+  "submit",
+  async function(event) {
+
+    event.preventDefault();
+
+    const file = document.getElementById("photo").files[0];
+
+    let photo = "";
+
+    if (file) {
+
+      if (!file.type.startsWith("image/") ||
+          file.size > 1024 * 1024) {
+
+        alert("이미지는 1MB 이하로 등록해 주세요.");
+        return;
+      }
+
+      photo = await new Promise(resolve => {
+
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+
+        reader.readAsDataURL(file);
+
+      });
+    }
+
+    const item = {
+
+      id: Date.now(),
+
+      type: document.getElementById("type").value,
+
+      name: document.getElementById("name").value.trim(),
+
+      place: document.getElementById("place").value.trim(),
+
+      description: document.getElementById("description").value.trim(),
+
+      photo: photo,
+
+      status: "진행중",
+
+      date: new Date().toLocaleDateString()
+
+    };
+
+    items.unshift(item);
+
+    saveItems();
+
+    this.reset();
+
+    closeForm();
+
+    renderItems();
+
+    alert("게시글이 등록되었습니다!");
+
+  }
+);
+
+function setFilter(filter, button) {
+
+  currentFilter = filter;
+
+  document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+
+  renderItems();
+
+}
+
+function renderItems() {
+
+  const keyword = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  const cards = document.getElementById("cards");
+
+  const filtered = items.filter(item => {
+
+    const text = (
+      item.name +
+      item.place +
+      item.description
+    ).toLowerCase();
+
+    const matchesKeyword = text.includes(keyword);
+
+    const matchesFilter =
+      currentFilter === "전체" ||
+      item.type === currentFilter ||
+      (
+        currentFilter === "진행중" &&
+        item.status === "진행중"
+      );
+
+    return matchesKeyword && matchesFilter;
+
+  });
+
+  cards.innerHTML = "";
+
+  if (filtered.length === 0) {
+
+    cards.innerHTML =
+      '<div class="empty">등록된 게시글이 없습니다.</div>';
+
+    return;
+  }
+
+  filtered.forEach(item => {
+
+    const card = document.createElement("article");
+
+    card.className = "card";
+
+    const img = document.createElement("img");
+
+    img.alt = "물건 사진";
+
+    img.src = item.photo ||
+      "https://placehold.co/500x300/eaf1ff/397be8?text=FIND+IT";
+
+    const content = document.createElement("div");
+
+    content.className = "card-content";
+
+    const tag = document.createElement("span");
+
+    tag.className = "tag " +
+      (item.type === "습득물" ? "found" : "");
+
+    tag.textContent = item.type;
+
+    const title = document.createElement("h3");
+
+    title.textContent = item.name;
+
+    const place = document.createElement("p");
+
+    place.textContent = "장소: " + item.place;
+
+    const description = document.createElement("p");
+
+    description.textContent = item.description;
+
+    const date = document.createElement("p");
+
+    date.textContent = item.date + " · " + item.status;
+
+    const done = document.createElement("button");
+
+    done.textContent =
+      item.status === "완료"
+        ? "반환 완료"
+        : "반환 완료 처리";
+
+    done.disabled = item.status === "완료";
+
+    done.onclick = () => {
+
+      item.status = "완료";
+
+      saveItems();
+
+      renderItems();
+
+    };
+
+    content.append(
+      tag,
+      title,
+      place,
+      description,
+      date,
+      done
+    );
+
+    card.append(img, content);
+
+    cards.appendChild(card);
+
+  });
+
+}
+
+document
+  .getElementById("searchInput")
+  .addEventListener("input", renderItems);
+
+renderItems();
+
+</script>
+
+</body>
+</html>
